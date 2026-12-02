@@ -1,0 +1,155 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ACNA MICROJAM â€” submerged generative groovebox</title>
+  <meta name="theme-color" content="#a3501e" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./css/main.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="app">
+
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• TOP BAR â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">
+          <svg viewBox="120 30 700 620" aria-hidden="true">
+            <circle cx="470" cy="330" r="235" fill="none" stroke="#A3501E" stroke-width="7" />
+            <path fill="currentColor" d="M 190 625 L 425 160 L 495 160 L 260 625 Z" />
+            <path fill="currentColor" d="M 750 625 L 515 160 L 445 160 L 680 625 Z" />
+            <rect x="145" y="427" width="650" height="7" fill="currentColor" />
+            <rect x="467" y="72" width="6" height="540" fill="currentColor" />
+            <circle cx="470" cy="72" r="11" fill="currentColor" />
+            <circle cx="470" cy="618" r="11" fill="currentColor" />
+            <path d="M 355 430 A 115 115 0 0 1 585 430 Z" fill="#A3501E" />
+            <path d="M 260 430 L 335 430 L 382 398 L 410 430 L 442 430 Q 470 418 498 430 L 530 430 L 558 398 L 605 430 L 680 430"
+                  fill="none" stroke="currentColor" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" />
+            <path fill="currentColor" d="M 438 438 C 444 400 452 355 460 320 C 465 300 468 292 470 290 C 472 292 475 300 480 320 C 488 355 496 400 502 438 Z" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>ACNA<span>/</span>MICROJAM</h1>
+          <p>submerged generative groovebox</p>
+        </div>
+      </div>
+
+      <div class="transport">
+        <button id="play" class="play-btn" title="Play / Stop (Space)">
+          <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+          <svg class="icon-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5" /></svg>
+        </button>
+
+        <div class="field">
+          <label>BPM</label>
+          <input id="bpm" type="number" min="50" max="180" step="1" value="118" />
+        </div>
+
+        <div class="field field-range">
+          <label>SWING</label>
+          <input id="swing" type="range" min="0" max="70" step="1" value="16" />
+          <output id="swingOut">16%</output>
+        </div>
+
+        <div class="field">
+          <label>KEY</label>
+          <div class="select-pair">
+            <select id="root"></select>
+            <select id="scale"></select>
+          </div>
+        </div>
+      </div>
+
+      <button id="theme" class="theme-btn" title="Switch theme: Light / Dark / Technical">DARK</button>
+
+      <div class="master">
+        <canvas id="scope" width="240" height="52" aria-hidden="true"></canvas>
+        <div class="field field-range master-gain">
+          <label>MASTER</label>
+          <input id="master" type="range" min="0" max="100" step="1" value="78" />
+          <output id="masterOut">78</output>
+        </div>
+      </div>
+    </header>
+
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• STAGE â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <main class="stage">
+
+      <section class="sequencer">
+        <div class="seq-toolbar">
+          <div class="toolbar-group">
+            <button id="evolve" class="btn btn-primary" title="Regenerate every lane from the seed">
+              <span class="dot"></span> EVOLVE
+            </button>
+            <button id="mutateAll" class="btn" title="Nudge every pattern">
+              MUTATE
+            </button>
+            <button id="randomize" class="btn" title="New seed + new patterns + new sound assignments">
+              RANDOMIZE
+            </button>
+            <button id="auto" class="btn btn-auto" title="Autonomous evolution â€” the system re-writes itself every 8 bars">
+              AUTO
+            </button>
+          </div>
+
+          <div class="toolbar-group seed-group">
+            <label>SEED</label>
+            <input id="seed" type="text" spellcheck="false" value="SUBMERGE" />
+            <button id="reseed" class="btn btn-ghost" title="New random seed">âŸ³</button>
+          </div>
+
+          <div class="toolbar-group right">
+            <button id="rec" class="btn btn-rec" title="Record the master output to a .webm file">REC</button>
+            <button id="importSample" class="btn btn-ghost" title="Import an audio file into the selected lane">IMPORT</button>
+            <button id="save" class="btn btn-ghost" title="Download the project as JSON">SAVE</button>
+            <button id="load" class="btn btn-ghost" title="Load a project JSON">LOAD</button>
+            <input id="loadFile" type="file" accept="application/json,.json" hidden />
+          </div>
+        </div>
+
+        <div class="scene-bar" id="sceneBar"><!-- built by ui.js --></div>
+
+        <div class="viz-strip">
+          <canvas id="viz"></canvas>
+          <span class="viz-legend">SPECTRUM Â· GRAINS</span>
+        </div>
+
+        <div class="grid-scroll">
+          <div class="grid-inner">
+            <div class="ruler" id="ruler"></div>
+            <div class="lanes" id="lanes"></div>
+          </div>
+        </div>
+
+        <div class="seq-foot">
+          <span class="hint">drag to paint Â· right-click to erase Â· alt-click a scene to store Â· drag scenes to reorder the chain</span>
+          <span class="step-readout">STEP <b id="stepRead">000</b> / 64</span>
+        </div>
+      </section>
+
+      <aside class="inspector" id="inspector">
+        <!-- filled by ui.js -->
+      </aside>
+    </main>
+
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• FX RACK â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <footer class="fx-rack" id="fx"><!-- filled by ui.js --></footer>
+
+  </div>
+
+  <div id="dropOverlay" class="drop-overlay">
+    <div class="drop-card">
+      <span>DROP AUDIO TO GRAIN</span>
+      <small>wav Â· mp3 Â· ogg Â· flac Â· drop several to build a texture bank</small>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
+
+

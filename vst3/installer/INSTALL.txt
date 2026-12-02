@@ -1,0 +1,50 @@
+ACNA MICROJAM 0.1.0 — Windows x64
+
+Installed files
+---------------
+VST3 plug-in:
+  C:\Program Files\Common Files\VST3\ACNA MICROJAM.vst3
+
+Standalone application:
+  C:\Program Files\ACNA Audio\ACNA MICROJAM\ACNA MICROJAM.exe
+
+Start-menu shortcuts are created under ACNA Audio.
+
+Using the VST3
+--------------
+1. Open your DAW and rescan VST3 plug-ins.
+2. Load "ACNA MICROJAM" as an instrument.
+3. Click PLAY in the plug-in header to start the sequencer.
+4. Use the per-track sound selector, M/S buttons and step grid.
+5. Select a track and edit gain, pan, sends, synth ADSR, cutoff and grain
+   controls in the lower-left panel.
+6. Use the lower-right panel for delay, reverb, filter, drive and output.
+7. LOAD SAMPLE imports a WAV/AIFF/FLAC/MP3 for the GRAIN or SAMPLE voice.
+8. Use SHIFT+click on a scene to store it, CTRL+click to toggle it in the
+   chain, and plain click to recall it.
+9. GRAIN SEND in the selected-track panel feeds that lane into the live
+   grain ring buffer. Set the lane's GRAIN source to LIVE to granularize it.
+10. SONG opens the song-section list (scene + bars per section). FOLLOW
+    enables song mode, which plays the list in order and suppresses chain.
+11. MOD opens the 4-slot modulation matrix. Each slot picks a source,
+    rate, depth and one of 13 destinations; the LIVE bar shows its output.
+12. RESAMPLE 4 BARS captures the master into sample bank B and points the
+    selected lane at it. SRC A/B/C/D selects a bank; LOAD SAMPLE loads into
+    the bank currently selected by SRC.
+13. TIMING offsets each lane later within the step (0-0.95) for micro-timing.
+14. INPUT enables the audio input bus (sidechain or standalone input) and
+    feeds it into the live grain buffer. Use GRAIN source LIVE to granularize it.
+15. MIDI opens clock output (24 PPQN, start/stop) and per-macro CC learn.
+    Click LEARN, move a hardware CC, and that CC drives the macro.
+16. TAPE and SPRING in MASTER FX add tape wow/saturation and a spring tank.
+17. VIS opens the spectrum, grain particle field and system log.
+
+Notes
+-----
+- This is the native performance version. AU is not included (Windows only).
+- Bank B is produced by RESAMPLE and is not embedded in saved state.
+- The installer is unsigned; Windows SmartScreen may show a warning.
+
+Uninstall
+---------
+Settings > Apps > ACNA MICROJAM, or run the uninstaller shortcut.

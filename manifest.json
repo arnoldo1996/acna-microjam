@@ -1,0 +1,19 @@
+{
+  "name": "ACNA MICROJAM",
+  "short_name": "MICROJAM",
+  "description": "Submerged generative groovebox — polymetric sequencing, granular texture and dub processing.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0e0e0f",
+  "theme_color": "#a3501e",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

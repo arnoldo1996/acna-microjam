@@ -1,0 +1,11 @@
+{
+  "name": "acna-microjam",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ACNA MICROJAM — a generative micro-dub groovebox (10-lane polymetric sequencer, granular mangler, dub FX bus)",
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "dev": "node serve.mjs"
+  }
+}
