@@ -4,6 +4,8 @@
 
 Unicode true
 !include "MUI2.nsh"
+!define MUI_ICON "..\Assets\acna-audio.ico"
+!define MUI_UNICON "..\Assets\acna-audio.ico"
 !include "FileFunc.nsh"
 
 !define PRODUCT_NAME          "ACNA MICROJAM"
